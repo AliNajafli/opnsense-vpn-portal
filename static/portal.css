@@ -1,0 +1,58 @@
+:root{
+  --paper:#f2f4f3; --card:#ffffff; --ink:#15211f; --muted:#5d6b68;
+  --line:#d5dcda; --accent:#0d5c63; --accent-ink:#ffffff;
+  --up:#14804a; --up-bg:#e1f3e8; --down:#6b7673; --down-bg:#e6eae9;
+  --err:#a3261b; --err-bg:#fbe7e4; --ok-bg:#e1f3e8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0f1716; --card:#172321; --ink:#e6eeec; --muted:#9bacA8;
+  --line:#2b3b38; --accent:#4fb8c2; --accent-ink:#06201f;
+  --up:#5fd491; --up-bg:#173a29; --down:#9bacA8; --down-bg:#1e2c2a;
+  --err:#ff9a8f; --err-bg:#3d1c19; --ok-bg:#173a29;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;
+  max-width:44rem;margin:0 auto;padding:1.25rem 1.25rem 0}
+.brand{font-weight:650;letter-spacing:.01em}
+.inline{display:flex;gap:.9rem;align-items:center;margin:0}
+.who{color:var(--muted)}
+main{max-width:44rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+section{margin-top:2.25rem}
+.narrow{max-width:24rem;margin-top:3rem}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 .4rem}
+h2{font-size:1.1rem;margin:0 0 .4rem}
+.lede{color:var(--muted);margin:0 0 1.5rem}
+p{max-width:60ch}
+.stack{display:grid;gap:1rem;max-width:24rem}
+label{display:grid;gap:.3rem;font-weight:550}
+small{font-weight:400;color:var(--muted)}
+input{font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:6px;
+  background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;
+  padding:.65rem 1.1rem;font-weight:600;justify-self:start}
+.primary:hover{filter:brightness(1.08)}
+.link{background:none;border:0;color:var(--accent);padding:0;text-decoration:underline}
+.notice{padding:.7rem .9rem;border-radius:6px;margin:0 0 1rem;max-width:none}
+.notice.error{background:var(--err-bg);color:var(--err)}
+.notice.ok{background:var(--ok-bg);color:var(--up)}
+
+/* The one memorable element: a band that reads as the tunnel's state. */
+.status{display:flex;gap:1.1rem;align-items:center;padding:1.6rem 1.5rem;border-radius:10px;
+  border-left:10px solid var(--down);background:var(--down-bg);margin-top:.5rem}
+.status.up{border-left-color:var(--up);background:var(--up-bg)}
+.status h1{margin:0}
+.status p{margin:.15rem 0 0;color:var(--muted)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--down);flex:none}
+.status.up .dot{background:var(--up);box-shadow:0 0 0 0 var(--up);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.status.up .dot{animation:none}}
+
+.session{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;
+  margin:1rem 0 0;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.session dt{color:var(--muted);font-size:.85rem}
+.session dd{margin:0;font-weight:550}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.95em}

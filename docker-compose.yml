@@ -1,0 +1,10 @@
+services:
+  vpn-portal:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"   # put Caddy or nginx with HTTPS in front
+    # If OPN_VERIFY points at a CA file, create it first and uncomment:
+    # volumes:
+    #   - ./opnsense-ca.pem:/etc/vpn-portal/opnsense-ca.pem:ro

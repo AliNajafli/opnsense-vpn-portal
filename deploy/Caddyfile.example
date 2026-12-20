@@ -1,0 +1,10 @@
+# Public name with automatic Let's Encrypt certificate:
+portal.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
+
+# Internal-only alternative (self-signed):
+# https://192.168.1.50 {
+#     tls internal
+#     reverse_proxy 127.0.0.1:8080
+# }
